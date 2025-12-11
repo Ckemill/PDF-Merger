@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline PDF Merger</title>
+    <meta
+      name="description"
+      content="Offline PDF merger running entirely in the browser"
+    />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+    />
+  </head>
+  <body class="bg-gray-50 text-gray-900 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+      <header class="mb-6">
+        <h1 class="text-2xl font-semibold">Offline PDF Merger</h1>
+        <p class="text-sm text-gray-600">
+          Drag and drop, reorder, merge - all locally.
+        </p>
+      </header>
+
+      <main class="bg-white rounded-xl shadow p-6">
+        <section class="mb-4">
+          <div
+            id="drop"
+            class="dropzone border-2 border-dashed border-gray-300 rounded p-6 text-center bg-white hover:bg-gray-50"
+          >
+            <p class="mb-2">
+              Drop your PDF files here or
+              <button id="pickBtn" class="text-blue-600 underline">
+                select files</button
+              >.
+            </p>
+            <input
+              id="fileInput"
+              type="file"
+              multiple
+              accept="application/pdf,image/*"
+              class="hidden"
+            />
+            <p class="text-xs text-gray-500">
+              All processing is done locally in your browser.
+            </p>
+          </div>
+        </section>
+        <section class="mb-4">
+          <h2 class="text-lg font-medium mb-2">Files</h2>
+          <ul id="fileList" class="space-y-2 transition-colors"></ul>
+          <p id="emptyHint" class="text-sm text-gray-500 mt-2">
+            No files added yet
+          </p>
+        </section>
+        <section class="flex gap-3">
+          <button
+            id="mergeBtn"
+            class="merge-btn px-4 py-2 rounded text-white"
+            disabled="true"
+          >
+            Merge & Download
+          </button>
+
+          <button id="clearBtn" class="clear-btn px-4 py-2 rounded text-white">
+            Clear
+          </button>
+
+          <div class="ml-auto text-sm text-gray-500 self-center">
+            Total pages: <span id="pageCount">0</span>
+          </div>
+        </section>
+        <p id="encryptionWarning" class="text-sm text-red-600 mt-2 hidden">
+          ⚠️ One or more selected files are encrypted. Encrypted files cannot be
+          merged.
+        </p>
+
+        <hr class="my-4" />
+
+        <section class="text-xs text-gray-600">
+          <strong>Notes:</strong>
+          <ul class="list-disc pl-5">
+            <li>
+              The app merges whole pages in file order and your chosen order in
+              the list.
+            </li>
+
+            <li>Works offline after the first load.</li>
+          </ul>
+        </section>
+      </main>
+      <footer class="text-xs text-gray-500 text-center mt-6">
+        <ul>
+          <li>Made with ♥ by Joshua D.</li>
+
+          <li>
+            <span class="font-semibold">GitHub:</span>
+            <a
+              href="https://github.com/Ckemill"
+              class="text-blue-600 underline"
+              target="_blank"
+            >
+              Ckemill
+            </a>
+          </li>
+        </ul>
+      </footer>
+    </div>
+    <!-- Load pdf-lib -->
+    <script src="./assets/libs/pdf-lib.min.js"></script>
+    <script src="./assets/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+.merge-btn {
+  background: #2563eb; /* blue-600 */
+  color: white;
+  transition: background-color 0.15s, transform 0.05s, opacity 0.2s;
+}
+
+.merge-btn:hover:not(:disabled) {
+  background: #1d4ed8; /* blue-700 */
+}
+
+.merge-btn:active:not(:disabled) {
+  background: #1e40af; /* blue-800 */
+  transform: scale(0.97);
+}
+
+.merge-btn:disabled {
+  background: #93c5fd; /* blue-300 */
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* -----------------------------
+    CLEAR BUTTON – WHITE OUTLINE
+      --------------------------------*/
+.clear-btn {
+  background: white;
+  border: 1px solid #2563eb; /* blue-600 */
+  color: #2563eb;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s,
+    transform 0.05s;
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: #2563eb;
+  color: white;
+}
+
+.clear-btn:active:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: white;
+  transform: scale(0.97);
+}
+
+.clear-btn:disabled {
+  background: #e5e7eb; /* gray-200 */
+  border-color: #cbd5e1; /* gray-300 */
+  color: #9ca3af; /* gray-400 */
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* small additional styles */
+.dropzone {
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.draggable {
+  cursor: grab;
+}
+/* Highlight the arrow buttons */
+.reorder-btn {
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.reorder-btn:hover {
+  background: black;
+  color: white;
+  border-color: black;
+}
+.dragging {
+  opacity: 0.5;
+}
+.remove-btn {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.remove-btn:hover {
+  background-color: #ff4d4d;
+  color: white;
+}
+#mergeBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #ccc !important;
+}
+.placeholder {
+  height: 55px;
+  border: 2px dashed #60a5fa;
+  border-radius: 0.5rem;
+  margin: 0.5rem 0;
+}
+.dragging {
+  opacity: 0.4;
+  transform: scale(0.98);
+}
+/* New style for encrypted files */
+.encrypted-file {
+  background-color: #fee2e2; /* Red-100 */
+  border-color: #fca5a5; /* Red-400 */
+}
+.encrypted-file:hover {
+  background-color: #fecaca; /* Slightly darker Red-200 on hover */
+}
